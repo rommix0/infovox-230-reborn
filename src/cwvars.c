@@ -491,8 +491,8 @@ int cw_item_insert(Core *c, short nbytes)
             nb->prev = f;
             nb->next = NULL;
             nb->len = (short)(nbytes - room);
-            dst = (unsigned short *)((char *)nb + 8) + (nbytes - room) / 2;
-            dstlim = (unsigned short *)((char *)nb + 8);
+            dst = BLK_PRE(nb) + (nbytes - room) / 2;
+            dstlim = BLK_PRE(nb);
             f->items_len = 0x18;
             if (c->item_ins == NODE_END(f))
                 c->item_ins = BLK_DATA(f->ext);
@@ -514,7 +514,7 @@ int cw_item_insert(Core *c, short nbytes)
     for (b = f->ext; b->next != NULL; b = b->next)
         ;
     srcblk = b;
-    srclim = (unsigned short *)((char *)b + 8);
+    srclim = BLK_PRE(b);
     src = srclim + b->len / 2;
     room = (short)(0x2e - b->len);
     INSERT_CASE(2 + (nbytes > room));
@@ -526,8 +526,8 @@ int cw_item_insert(Core *c, short nbytes)
         nb->prev = b;
         nb->len = (short)(nbytes - room);
         nb->next = NULL;
-        dst = (unsigned short *)((char *)nb + 8) + (nbytes - room) / 2;
-        dstlim = (unsigned short *)((char *)nb + 8);
+        dst = BLK_PRE(nb) + (nbytes - room) / 2;
+        dstlim = BLK_PRE(nb);
         dstblk = nb;
         b->len = 0x2e;
         if (c->item_ins == NODE_END(b))
@@ -541,12 +541,12 @@ int cw_item_insert(Core *c, short nbytes)
     while (src != stop) {
         if (src == srclim) {
             srcblk = (ItemBlk *)srcblk->prev;
-            srclim = (unsigned short *)((char *)srcblk + 8);
+            srclim = BLK_PRE(srcblk);
             src = NODE_LAST(srcblk);
         }
         if (dst == dstlim) {
             dstblk = (ItemBlk *)dstblk->prev;
-            dstlim = (unsigned short *)((char *)dstblk + 8);
+            dstlim = BLK_PRE(dstblk);
             dst = NODE_LAST(dstblk);
         }
         *dst = *src;

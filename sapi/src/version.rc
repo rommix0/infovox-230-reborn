@@ -1,0 +1,27 @@
+// version.rc: the version information of the SAPI engine DLL.
+// product.h is written by build.sh (PRODUCT_NAME, VERSION_STR, VERSION_NUM).
+#include <windows.h>
+#include "product.h"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION VERSION_NUM
+PRODUCTVERSION VERSION_NUM
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_DLL
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "FileDescription", PRODUCT_NAME " SAPI 5 speech engine"
+            VALUE "ProductName", PRODUCT_NAME
+            VALUE "FileVersion", VERSION_STR
+            VALUE "ProductVersion", VERSION_STR
+            VALUE "LegalCopyright", "GPL-3.0-or-later"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

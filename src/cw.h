@@ -1,10 +1,13 @@
 /* Rule-bytecode interpreter (DLL 0x1001fe90-0x10022caf: contwork.c, cwflow.c, cwtest.c,
  * cwelem.c, cwmath.c, cwvars.c, cwmisc.c) and the segment lists (tpelem.c).
  *
- * The interpreter works directly on the 0x38-byte pool nodes: a Seg holds 12 inline item
- * words at +0x20 and continues into ItemBlk nodes (data at +0xa, 23 words). Items are
- * {id:8, bytes:8} header words followed by bytes/2 payload words and may straddle nodes.
- * This layout is only valid for the 32-bit build (pointer size 4), like the DLL itself.
+ * The interpreter works directly on the pool nodes: a Seg holds 12 inline item words and
+ * continues into ItemBlk nodes (23 words). Items are {id:8, bytes:8} header words followed
+ * by bytes/2 payload words and may straddle nodes. In the DLL and in a 32-bit build a node
+ * is 0x38 bytes (Seg items at +0x20, ItemBlk data at +0xa). A 64-bit build has 72-byte
+ * nodes; both structs are padded right after their pointers (ivx_types.h) so that they
+ * keep the same size, their item words still end exactly at the node end, and the fields
+ * before the item words keep their distance to them (ItemBlk.len is the word before data).
  */
 #ifndef CW_H
 #define CW_H
@@ -32,15 +35,27 @@ enum {
     CW_DONE       = 0x90   /* op 04: end of module (reported as 0) */
 };
 
-/* node geometry */
-#define NODE_SIZE     0x38
+/* node geometry (0x38, +0xa and +8 in the DLL and the 32-bit build) */
+#define NODE_SIZE     ((int)sizeof(struct Seg))
 #define NODE_END(n)   ((unsigned short *)((char *)(n) + NODE_SIZE))
 #define NODE_LAST(n)  ((unsigned short *)((char *)(n) + NODE_SIZE - 2))
-#define BLK_DATA(b)   ((unsigned short *)((uintptr_t)(b) + 0xa))
-#define BLK_LEN(b)    (*(short *)((char *)(b) + 8))
+#define BLK_DATA(b)   ((unsigned short *)((uintptr_t)(b) + offsetof(struct ItemBlk, data)))
+#define BLK_LEN(b)    (*(short *)((char *)(b) + offsetof(struct ItemBlk, len)))
+/* the word before a block's data, its len field (+8 in the DLL): the lower limit of the
+ * downward copies in cw_item_insert */
+#define BLK_PRE(b)    ((unsigned short *)((char *)(b) + offsetof(struct ItemBlk, len)))
 /* block owning a data pointer; BLK_DATA(NULL) (no next block) maps back to NULL. Done in
  * integers so the compiler cannot assume the result is non-NULL. */
-#define DATA_BLK(p)   ((ItemBlk *)((uintptr_t)(p) - 0xa))
+#define DATA_BLK(p)   ((ItemBlk *)((uintptr_t)(p) - offsetof(struct ItemBlk, data)))
+
+_Static_assert(sizeof(struct Seg) == sizeof(struct ItemBlk), "pool nodes differ in size");
+_Static_assert(offsetof(struct Seg, items) + 24 == sizeof(struct Seg), "Seg items must end the node");
+_Static_assert(offsetof(struct ItemBlk, data) + 46 == sizeof(struct ItemBlk), "ItemBlk data must end the node");
+_Static_assert(offsetof(struct ItemBlk, len) + 2 == offsetof(struct ItemBlk, data), "ItemBlk len must precede data");
+#ifndef IVX_PTR64
+_Static_assert(sizeof(struct Seg) == 0x38 && offsetof(struct ItemBlk, data) == 0xa &&
+               offsetof(struct ItemBlk, len) == 8, "32-bit node layout must match the DLL");
+#endif
 /* word distance a - b (both pointers into item storage), as the DLL computes it */
 #define WDIFF(a, b)   ((short)(((char *)(a) - (char *)(b)) >> 1))
 #define SEGS_HEAD(c)  ((Seg *)&(c)->segs.head)

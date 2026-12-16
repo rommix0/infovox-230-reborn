@@ -101,7 +101,9 @@ static inline short op_npts(unsigned short w)         /* item header: payload wo
     return (w >> 1) & 0x7f;
 }
 /* the DLL's "past the end of this node" step: p0 moves to the next block's data and
- * p1 is set 0x38 bytes further (past the node; only npts bounds the reads) */
+ * p1 is set 0x38 bytes further (past the node; only npts bounds the reads). The 0x38 is
+ * kept as it is on 64-bit: it is a distance from the block's data (28 words, 5 more than
+ * a block holds), not a node size. */
 static inline void op_track_wrap(Track *t)
 {
     OP_COV(OPC_WRAP);

@@ -1,0 +1,61 @@
+// voice_manager.rc: the main window, the manifest and the version information.
+// product.h is written by build.sh (PRODUCT_NAME, VERSION_STR, VERSION_NUM).
+#include <windows.h>
+#include "resource.h"
+#include "product.h"
+
+// The manifest says "run with the rights of the user" (asInvoker), which also turns
+// registry virtualization off. Some MinGW-w64 builds link a manifest of their own
+// that says the same; build.sh then defines TOOLCHAIN_MANIFEST, as two cannot be linked.
+#ifndef TOOLCHAIN_MANIFEST
+1 24 "manifest.xml"
+#endif
+
+IDD_MAIN DIALOGEX 0, 0, 400, 262
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX
+CAPTION "Voice Manager"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT           "&Voices:", IDC_LABEL, 7, 7, 270, 8
+    LISTBOX         IDC_LIST, 7, 18, 270, 170, LBS_NOTIFY | LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_BORDER | WS_TABSTOP
+    LTEXT           "Text to spea&k:", -1, 7, 194, 270, 8
+    EDITTEXT        IDC_TEXT, 7, 205, 270, 14, ES_AUTOHSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "&Test", IDC_TEST, 285, 18, 108, 14, WS_TABSTOP
+    PUSHBUTTON      "Sto&p", IDC_STOP, 285, 34, 108, 14, WS_TABSTOP
+    PUSHBUTTON      "&New voice...", IDC_NEW, 285, 54, 108, 14, WS_TABSTOP
+    PUSHBUTTON      "&Edit...", IDC_EDIT, 285, 70, 108, 14, WS_TABSTOP
+    PUSHBUTTON      "&Delete", IDC_DELETE, 285, 86, 108, 14, WS_TABSTOP
+    PUSHBUTTON      "&Add to voice list", IDC_PUBLISH, 285, 106, 108, 14, WS_TABSTOP
+    PUSHBUTTON      "&Remove from voice list", IDC_UNPUBLISH, 285, 122, 108, 14, WS_TABSTOP
+    PUSHBUTTON      "E&xport...", IDC_EXPORT, 285, 142, 108, 14, WS_TABSTOP
+    PUSHBUTTON      "&Import...", IDC_IMPORT, 285, 158, 108, 14, WS_TABSTOP
+    PUSHBUTTON      "&Settings...", IDC_SETTINGS, 285, 178, 108, 14, WS_TABSTOP
+    PUSHBUTTON      "", IDC_EXTRA1, 285, 194, 108, 14, WS_TABSTOP
+    PUSHBUTTON      "", IDC_EXTRA2, 285, 210, 108, 14, WS_TABSTOP
+    PUSHBUTTON      "&Help", IDC_HELPBTN, 285, 230, 52, 14, WS_TABSTOP
+    PUSHBUTTON      "&Close", IDCANCEL, 341, 230, 52, 14, WS_TABSTOP
+    LTEXT           "", IDC_STATUS, 7, 226, 270, 30
+END
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION VERSION_NUM
+PRODUCTVERSION VERSION_NUM
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "FileDescription", PRODUCT_NAME " Voice Manager"
+            VALUE "ProductName", PRODUCT_NAME
+            VALUE "FileVersion", VERSION_STR
+            VALUE "ProductVersion", VERSION_STR
+            VALUE "LegalCopyright", "GPL-3.0-or-later"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

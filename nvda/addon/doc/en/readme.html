@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Infovox 230 Reborn for NVDA</title>
+</head>
+<body>
+<h1>Infovox 230 Reborn for NVDA</h1>
+<p>Version 1.0.0. For NVDA 2025.1 and later, tested with the programming interface of NVDA 2026.3.2.</p>
+<p>This add-on makes NVDA speak with Infovox 230, a speech synthesizer of the 1990s.
+The engine was rebuilt in C from the original program and gives the same sound.
+Nothing else has to be installed.</p>
+
+<h2>Choosing the synthesizer</h2>
+<ol>
+<li>Press NVDA+Control+S. The Select Synthesizer dialog opens.</li>
+<li>Choose Infovox 230 Reborn and press Enter.</li>
+</ol>
+
+<h2>Settings</h2>
+<p>Press NVDA+Control+V to open the Speech settings. All of these are also in the
+synth settings ring, except where noted.</p>
+<ul>
+<li>Voice: the language. There are 12: American English, British English, Danish, Dutch,
+Finnish, French, German, Icelandic, Italian, Norwegian, Castilian Spanish and Swedish.</li>
+<li>Variant: the speaker. There are 5: Male, Female, Giant, Child and Zombie.</li>
+<li>Rate: 50 is the engine's normal speed, about 150 words a minute. 0 is half of that.
+100 is four times as fast.</li>
+<li>Rate boost: doubles the speed.</li>
+<li>Pitch: 50 is the speaker's own pitch.</li>
+<li>Inflection: how much the pitch moves. 50 is the speaker's own. 0 is flat.</li>
+<li>Volume.</li>
+<li>Aspiration: how breathy the voice is. 0 is the speaker's own. From about 90 the
+voice whispers.</li>
+<li>Longest pause between sentences: the engine pauses about 900 milliseconds between
+two sentences. Longer pauses than the chosen value are cut to it. The value at the start
+is 400 milliseconds. No sound is lost.</li>
+<li>Text mode (not in the settings ring): whole sentences, word by word, or spell every
+character.</li>
+<li>Language rules version (not in the settings ring): 2.2, the newer rules, or 1.12.</li>
+<li>Use the pronunciation dictionaries (not in the settings ring).</li>
+</ul>
+
+<h2>What works</h2>
+<ul>
+<li>Speech starts within a few milliseconds and stops at once when you press a key.</li>
+<li>The cursor follows the speech in say all.</li>
+<li>Spelling, pitch change for capitals, pauses and volume changes.</li>
+<li>Automatic language switching: text marked as one of the 12 languages is spoken in
+that language, if you turn this on in NVDA's Speech settings.</li>
+</ul>
+
+<h2>Pronunciation dictionaries</h2>
+<p>The engine has its own dictionaries, apart from NVDA's speech dictionaries. They are
+text files in the folder Infovox 230 Reborn inside your application data folder. To open
+that folder, press Windows+R, type <code>%APPDATA%\Infovox 230 Reborn</code> and press Enter.</p>
+<ul>
+<li>dictionary.txt is for all languages.</li>
+<li>dictionary-en-US.txt is for American English only. The other languages have files
+with their own code, such as dictionary-sv-SE.txt. A file is made the first time its
+language is used.</li>
+</ul>
+<p>Each line is one entry: the word, an equals sign, and what to say instead.</p>
+<pre>hello = hullo</pre>
+<p>An exclamation mark in front of the word means: only with exactly these capitals.
+A question mark in front means: only if the engine does not know the word.
+Lines that start with # are notes. Save the file; the voice uses it at once.</p>
+<p>The SAPI 5 voices of Infovox 230 Reborn use the same files.</p>
+
+<h2>License and source</h2>
+<p>The engine code is in the repository below. The original Infovox 230 was made by
+Telia Promotor and later Acapela Group; see the repository's read me file for the
+status of the original product.</p>
+<p>Source: <a href="https://github.com/joshknnd1982/infovox-230-reborn">https://github.com/joshknnd1982/infovox-230-reborn</a></p>
+</body>
+</html>

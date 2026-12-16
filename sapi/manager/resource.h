@@ -1,0 +1,19 @@
+// resource.h: control numbers of the voice manager
+#define IDD_MAIN        100
+#define IDC_LIST        1001
+#define IDC_TEXT        1002
+#define IDC_TEST        1003
+#define IDC_STOP        1004
+#define IDC_NEW         1005
+#define IDC_EDIT        1006
+#define IDC_DELETE      1007
+#define IDC_PUBLISH     1008
+#define IDC_UNPUBLISH   1009
+#define IDC_EXPORT      1010
+#define IDC_IMPORT      1011
+#define IDC_SETTINGS    1012
+#define IDC_EXTRA1      1013
+#define IDC_EXTRA2      1014
+#define IDC_HELPBTN     1015
+#define IDC_STATUS      1016
+#define IDC_LABEL       1017

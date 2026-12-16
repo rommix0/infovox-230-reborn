@@ -30,7 +30,14 @@
 
 #define IVX_VERSION 0x00010002   /* major << 16 | minor */
 
-#if defined(_WIN32)
+#if defined(IVX_STATIC)   /* linked into the caller: nothing is exported or imported */
+#  define IVX_API
+#  ifdef _WIN32
+#    define IVX_CALL __cdecl
+#  else
+#    define IVX_CALL
+#  endif
+#elif defined(_WIN32)
 #  ifdef IVX_BUILD
 #    define IVX_API __declspec(dllexport)
 #  else

@@ -1,5 +1,6 @@
 # build outputs (make) and release builds (make dist)
 /build/
+/build64/
 /dist/
 
 # regenerable analysis outputs (see AGENTS.md "Tools")
@@ -23,3 +24,14 @@ __pycache__/
 
 # xtra goodies
 xtras/
+
+# SAPI 5 engine, voice manager and installer outputs
+/sapi/build/
+/sapi/installer/out/
+
+# NVDA add-on: built files
+/nvda/addon/synthDrivers/infovox230/lib/
+/nvda/addon/synthDrivers/infovox230/ivx22/
+/nvda/addon/synthDrivers/infovox230/ivx112/
+/nvda/*.nvda-addon
+__pycache__/
