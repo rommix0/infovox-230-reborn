@@ -14,32 +14,23 @@ The port is bit-exact against the original DLL, from text to audio samples, in a
 ## Download
 
 Ready-made files for Windows, NVDA and Android are on the
-[page of the newest release](https://github.com/joshknnd1982/infovox-230-reborn/releases/latest). Direct links to its files:
+[page of the newest release](https://github.com/rommix0/infovox-230-reborn/releases/latest). Direct links to its files:
 
-- [Windows 7 to 11: SAPI 5 voices with the voice manager](https://github.com/joshknnd1982/infovox-230-reborn/releases/latest/download/infovox-230-reborn-sapi5-setup.exe),
+- [Windows 7 to 11: SAPI 5 voices with the voice manager](https://github.com/rommix0/infovox-230-reborn/releases/download/SAPI-and-Android/infovox-230-reborn-sapi5-1.0.0-setup.exe),
   60 voices in 12 languages, for 32-bit and 64-bit programs. Windows asks for
   administrator rights.
-- [Windows XP and Vista: the same SAPI 5 voices](https://github.com/joshknnd1982/infovox-230-reborn/releases/latest/download/infovox-230-reborn-sapi5-setup-xp.exe).
-- [NVDA add-on](https://github.com/joshknnd1982/infovox-230-reborn/releases/latest/download/infovox230Reborn.nvda-addon), for NVDA 2025.1 and
+- [Windows XP and Vista: the same SAPI 5 voices](https://github.com/rommix0/infovox-230-reborn/releases/download/SAPI-and-Android/infovox-230-reborn-sapi5-1.0.0-setup-xp.exe).
+- [NVDA add-on](https://github.com/rommix0/infovox-230-reborn/releases/download/SAPI-and-Android/infovox230Reborn-1.0.0.nvda-addon), for NVDA 2025.1 and
   later. Open the file while NVDA runs.
-- [Android app (APK)](https://github.com/joshknnd1982/infovox-230-reborn/releases/latest/download/infovox-230-reborn.apk): a voice for the
+- [Android app (APK)](https://github.com/rommix0/infovox-230-reborn/releases/download/SAPI-and-Android/infovox-230-reborn.apk): a voice for the
   whole phone, Android 5.0 and later, 64-bit and 32-bit ARM phones, also on the lock
   screen after a restart. Versions before 1.0.3 were silent on every phone (their
   language files could not be found); 1.0.3 fixes that but has not been tried on a
   phone yet. Please say what happens in an
-  [issue](https://github.com/joshknnd1982/infovox-230-reborn/issues).
+  [issue](https://github.com/rommix0/infovox-230-reborn/issues).
 
 What changed in each version: [CHANGELOG.md](CHANGELOG.md).
-Every version: [all releases](https://github.com/joshknnd1982/infovox-230-reborn/releases).
-
-More speech engines by the same maker:
-
-- [Keynote Gold](https://github.com/joshknnd1982/keynote-gold-c89/releases/latest):
-  the Keynote GOLD Multimedia synthesizer, 6 languages, for Windows, NVDA and Android.
-- [Echo GPPC for Windows](https://github.com/joshknnd1982/echogppc-sapi5/releases/latest):
-  the Echo speech synthesizer of the Apple II as a SAPI 5 voice.
-- [Echo GPPC for Android](https://github.com/joshknnd1982/echogppc-android/releases/latest):
-  the Echo as an Android voice, and TTS Tester, an app to try any Android voice.
+Every version: [all releases](https://github.com/rommix0/infovox-230-reborn/releases).
 
 ## Build
 
@@ -86,7 +77,7 @@ Three engines are built on the port. All use the streaming driver in `driver/`.
   phone's voice. The APK is in the release; it has not run on a phone yet. See
   [`android/README.md`](android/README.md).
 
-Installers, the add-on and the APK are on the [Releases page](https://github.com/joshknnd1982/infovox-230-reborn/releases/latest) (see
+Installers, the add-on and the APK are on the [Releases page](https://github.com/rommix0/infovox-230-reborn/releases/latest) (see
 "Download" above). Changes are listed in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Layout
